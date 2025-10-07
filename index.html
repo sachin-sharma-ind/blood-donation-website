@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodHeroes - Save Lives Through Blood Donation</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(220, 38, 38, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .header.scrolled {
+            background: rgba(220, 38, 38, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .heart-logo {
+            width: 40px;
+            height: 40px;
+            animation: heartbeat 2s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .donate-button {
+            background: linear-gradient(45deg, #ffffff, #f8fafc);
+            color: #dc2626 !important;
+            padding: 0.8rem 2rem !important;
+            border-radius: 30px !important;
+            font-weight: bold !important;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .donate-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 50%, #991b1b 100%);
+            color: white;
+            padding: 8rem 2rem 5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: heroRotate 20s linear infinite;
+        }
+
+        @keyframes heroRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: slideInUp 1s ease-out;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            animation: slideInUp 1s ease-out 0.3s both;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: slideInUp 1s ease-out 0.6s both;
+        }
+
+        .btn {
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 35px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #ffffff, #f8fafc);
+            color: #dc2626;
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 3px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #dc2626;
+            transform: translateY(-4px);
+        }
+
+        /* Floating Elements */
+        .floating-element {
+            position: absolute;
+            font-size: 2rem;
+            animation: float 4s ease-in-out infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .floating-element:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+        .floating-element:nth-child(2) { top: 70%; right: 15%; animation-delay: 1s; }
+        .floating-element:nth-child(3) { top: 40%; left: 5%; animation-delay: 2s; }
+        .floating-element:nth-child(4) { top: 60%; right: 8%; animation-delay: 3s; }
+
+        /* Statistics Section */
+        .stats {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            padding: 5rem 2rem;
+        }
+
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #dc2626, #b91c1c);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(220, 38, 38, 0.2);
+        }
+
+        .stat-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #dc2626;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        /* Why Donate Section */
+        .why-donate {
+            padding: 5rem 2rem;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 4rem;
+            color: #1e293b;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #dc2626, #b91c1c);
+            border-radius: 2px;
+        }
+
+        .reasons-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .reason-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reason-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #dc2626, #b91c1c, #dc2626);
+            border-radius: 20px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .reason-card:hover::before {
+            opacity: 1;
+        }
+
+        .reason-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(220, 38, 38, 0.2);
+        }
+
+        .reason-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .reason-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: #1e293b;
+        }
+
+        .reason-card p {
+            color: #64748b;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+
+        /* Process Section */
+        .process {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            padding: 5rem 2rem;
+        }
+
+        .process-steps {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .step-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .step-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(220, 38, 38, 0.15);
+        }
+
+        .step-number {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, #dc2626, #b91c1c);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.4rem;
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
+        }
+
+        .step-icon {
+            font-size: 3rem;
+            margin: 1.5rem 0;
+            display: block;
+        }
+
+        .step-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #1e293b;
+        }
+
+        .step-card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        /* Eligibility Section */
+        .eligibility {
+            padding: 5rem 2rem;
+            background: white;
+        }
+
+        .eligibility-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .eligibility-intro {
+            font-size: 1.2rem;
+            color: #64748b;
+            margin-bottom: 3rem;
+        }
+
+        .eligibility-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .eligibility-item {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            color: white;
+            padding: 2rem 1.5rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .eligibility-item::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            transition: all 0.3s ease;
+        }
+
+        .eligibility-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(220, 38, 38, 0.4);
+        }
+
+        .eligibility-item:hover::before {
+            animation: sparkle 1s ease-in-out;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.1); }
+        }
+
+        .eligibility-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .eligibility-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .eligibility-item p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: white;
+            padding: 5rem 2rem;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 4rem;
+        }
+
+        .contact-info h3 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: white;
+        }
+
+        .contact-details {
+            margin: 2rem 0;
+        }
+
+        .contact-details p {
+            margin: 1rem 0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .emergency-info {
+            background: rgba(220, 38, 38, 0.2);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            border-left: 4px solid #dc2626;
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2.5rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .contact-form h3 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, #dc2626, #b91c1c);
+            color: white;
+            padding: 1.2rem 2.5rem;
+            border: none;
+            border-radius: 35px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        .submit-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(220, 38, 38, 0.4);
+        }
+
+        /* Footer */
+        .footer {
+            background: #0f172a;
+            color: white;
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 2rem;
+            padding: 1rem;
+            border-radius: 50%;
+            background: rgba(220, 38, 38, 0.2);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+        }
+
+        .social-links a:hover {
+            background: #dc2626;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(220, 38, 38, 0.4);
+        }
+
+        .footer p {
+            margin: 0.5rem 0;
+            opacity: 0.8;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #dc2626;
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .reasons-grid,
+            .process-steps {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.6s ease;
+        }
+
+        .slide-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.6s ease;
+        }
+
+        .slide-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="nav-container">
+            <div class="logo">
+                <svg class="heart-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="bloodGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#ff6b6b;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#ee5a52;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#dc2626;stop-opacity:1" />
+                        </linearGradient>
+                        <linearGradient id="crossGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#22c55e;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#16a34a;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#15803d;stop-opacity:1" />
+                        </linearGradient>
+                        <filter id="logoShadow" x="-50%" y="-50%" width="200%" height="200%">
+                            <feDropShadow dx="2" dy="2" stdDeviation="3" flood-color="rgba(0,0,0,0.3)"/>
+                        </filter>
+                    </defs>
+                    <!-- Green Medical Cross (Back Layer) -->
+                    <g filter="url(#logoShadow)">
+                        <rect x="45" y="25" width="10" height="50" fill="url(#crossGradient)" rx="2"/>
+                        <rect x="25" y="45" width="50" height="10" fill="url(#crossGradient)" rx="2"/>
+                    </g>
+                    <!-- Blood Drop (Front Layer) -->
+                    <g filter="url(#logoShadow)">
+                        <path d="M50,20 C50,20 35,35 35,50 C35,65 42,72 50,72 C58,72 65,65 65,50 C65,35 50,20 50,20 Z" 
+                              fill="url(#bloodGradient)" 
+                              stroke="#b91c1c" 
+                              stroke-width="1"/>
+                        <!-- Highlight on blood drop -->
+                        <ellipse cx="45" cy="40" rx="3" ry="4" fill="rgba(255,255,255,0.6)" transform="rotate(-15 45 40)"/>
+                    </g>
+                </svg>
+                BloodHeroes
+            </div>
+            <nav class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#why-donate">Why Donate</a></li>
+                <li><a href="#process">Process</a></li>
+                <li><a href="#eligibility">Eligibility</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#donate" class="donate-button">Donate Now</a></li>
+            </nav>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="floating-element">🩸</div>
+        <div class="floating-element">❤️</div>
+        <div class="floating-element">🏥</div>
+        <div class="floating-element">💪</div>
+        
+        <div class="hero-content">
+            <h1>Be a Hero Today</h1>
+            <p class="hero-subtitle">Your blood donation can save up to 3 lives. Join thousands of heroes making a difference every single day.</p>
+            <div class="hero-buttons">
+                <a href="#donate" class="btn btn-primary">Donate Blood Now</a>
+                <a href="#why-donate" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-card fade-in">
+                <span class="stat-icon">🩸</span>
+                <div class="stat-number" data-target="75000">0</div>
+                <div class="stat-label">Lives Saved</div>
+            </div>
+            <div class="stat-card fade-in">
+                <span class="stat-icon">👥</span>
+                <div class="stat-number" data-target="35000">0</div>
+                <div class="stat-label">Active Donors</div>
+            </div>
+            <div class="stat-card fade-in">
+                <span class="stat-icon">🏥</span>
+                <div class="stat-number" data-target="200">0</div>
+                <div class="stat-label">Partner Hospitals</div>
+            </div>
+            <div class="stat-card fade-in">
+                <span class="stat-icon">🌍</span>
+                <div class="stat-number" data-target="85">0</div>
+                <div class="stat-label">Cities Served</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Donate Section -->
+    <section class="why-donate" id="why-donate">
+        <h2 class="section-title">Why Your Donation Matters</h2>
+        <div class="reasons-grid">
+            <div class="reason-card fade-in">
+                <span class="reason-icon">💝</span>
+                <h3>Save Lives</h3>
+                <p>Every single donation has the power to save up to 3 lives. Your generosity creates a ripple effect of hope, healing, and second chances for families in need.</p>
+            </div>
+            <div class="reason-card fade-in">
+                <span class="reason-icon">🚑</span>
+                <h3>Emergency Support</h3>
+                <p>Accident victims, surgery patients, cancer fighters, and those with blood disorders depend on heroes like you. Be their lifeline when they need it most.</p>
+            </div>
+            <div class="reason-card fade-in">
+                <span class="reason-icon">🔄</span>
+                <h3>Renewable Gift</h3>
+                <p>Your body naturally replenishes donated blood within weeks, making this a gift you can give repeatedly. One donor can help hundreds over their lifetime.</p>
+            </div>
+            <div class="reason-card fade-in">
+                <span class="reason-icon">💪</span>
+                <h3>Health Benefits</h3>
+                <p>Regular donation helps reduce iron levels, may lower blood pressure, and includes free health screenings. Helping others while helping yourself.</p>
+            </div>
+            <div class="reason-card fade-in">
+                <span class="reason-icon">🤝</span>
+                <h3>Community Impact</h3>
+                <p>Join a community of everyday heroes making extraordinary differences. Your local donation stays local, helping neighbors and building stronger communities.</p>
+            </div>
+            <div class="reason-card fade-in">
+                <span class="reason-icon">⏰</span>
+                <h3>Quick & Simple</h3>
+                <p>The entire process takes less than an hour of your time, but the impact lasts a lifetime for those you help. Small time investment, massive impact.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process" id="process">
+        <h2 class="section-title">Simple 4-Step Process</h2>
+        <div class="process-steps">
+            <div class="step-card fade-in">
+                <div class="step-number">1</div>
+                <span class="step-icon">📋</span>
+                <h3>Registration</h3>
+                <p>Complete a simple registration form with your basic information and brief medical history. Our friendly staff will guide you through everything.</p>
+            </div>
+            <div class="step-card fade-in">
+                <div class="step-number">2</div>
+                <span class="step-icon">🩺</span>
+                <h3>Health Check</h3>
+                <p>Quick and painless health screening including temperature, blood pressure, pulse, and hemoglobin level check to ensure you're ready to donate.</p>
+            </div>
+            <div class="step-card fade-in">
+                <div class="step-number">3</div>
+                <span class="step-icon">🩸</span>
+                <h3>Donation</h3>
+                <p>Comfortable and safe blood collection process that takes just 8-10 minutes. Our experienced staff ensures your comfort throughout.</p>
+            </div>
+            <div class="step-card fade-in">
+                <div class="step-number">4</div>
+                <span class="step-icon">🍪</span>
+                <h3>Recovery</h3>
+                <p>Relax in our comfortable recovery area with complimentary refreshments and snacks while your body begins its natural replenishment process.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eligibility Section -->
+    <section class="eligibility" id="eligibility">
+        <div class="eligibility-content">
+            <h2 class="section-title">Donation Requirements</h2>
+            <p class="eligibility-intro">Most healthy adults can donate blood safely. Here are the basic requirements to become a blood donation hero:</p>
+            <div class="eligibility-grid">
+                <div class="eligibility-item fade-in">
+                    <span class="eligibility-icon">🎂</span>
+                    <h4>Age 18-65</h4>
+                    <p>Between 18 and 65 years old</p>
+                </div>
+                <div class="eligibility-item fade-in">
+                    <span class="eligibility-icon">⚖️</span>
+                    <h4>Weight 50kg+</h4>
+                    <p>Minimum weight of 50 kilograms</p>
+                </div>
+                <div class="eligibility-item fade-in">
+                    <span class="eligibility-icon">💪</span>
+                    <h4>Good Health</h4>
+                    <p>Generally healthy with no recent illness</p>
+                </div>
+                <div class="eligibility-item fade-in">
+                    <span class="eligibility-icon">🆔</span>
+                    <h4>Valid ID</h4>
+                    <p>Government-issued photo identification</p>
+                </div>
+                <div class="eligibility-item fade-in">
+                    <span class="eligibility-icon">📅</span>
+                    <h4>3 Month Gap</h4>
+                    <p>At least 3 months since last donation</p>
+                </div>
+                <div class="eligibility-item fade-in">
+                    <span class="eligibility-icon">🚭</span>
+                    <h4>No Smoking</h4>
+                    <p>No smoking 2 hours before donation</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="section-title" style="color: white;">Schedule Your Heroic Act</h2>
+        <div class="contact-container">
+            <div class="contact-info slide-in-left">
+                <h3>Contact Information</h3>
+                <div class="contact-details">
+                    <p><span>📞</span> <strong>Phone:</strong> +1 (555) 123-HERO</p>
+                    <p><span>📧</span> <strong>Email:</strong> heroes@bloodheroes.org</p>
+                    <p><span>📍</span> <strong>Address:</strong> 456 Lifesaver Avenue, Medical District</p>
+                    <p><span>🕒</span> <strong>Hours:</strong> Mon-Fri 7AM-7PM, Sat-Sun 8AM-5PM</p>
+                </div>
+                <div class="emergency-info">
+                    <h4>🚨 Emergency Blood Requests</h4>
+                    <p><strong>24/7 Hotline:</strong> +1 (555) 911-BLOOD</p>
+                    <p>For urgent blood needs and emergency situations</p>
+                </div>
+            </div>
+            
+            <form class="contact-form slide-in-right" onsubmit="handleDonationForm(event)" id="donateForm">
+                <h3>Book Your Donation</h3>
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="age">Age *</label>
+                    <input type="number" id="age" name="age" min="18" max="65" required>
+                </div>
+                <div class="form-group">
+                    <label for="bloodType">Blood Type (if known)</label>
+                    <select id="bloodType" name="bloodType">
+                        <option value="">Select Blood Type</option>
+                        <option value="A+">A+ (A Positive)</option>
+                        <option value="A-">A- (A Negative)</option>
+                        <option value="B+">B+ (B Positive)</option>
+                        <option value="B-">B- (B Negative)</option>
+                        <option value="AB+">AB+ (AB Positive)</option>
+                        <option value="AB-">AB- (AB Negative)</option>
+                        <option value="O+">O+ (O Positive)</option>
+                        <option value="O-">O- (O Negative)</option>
+                        <option value="unknown">Don't Know</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="donationDate">Preferred Donation Date *</label>
+                    <input type="date" id="donationDate" name="donationDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="donationTime">Preferred Time</label>
+                    <select id="donationTime" name="donationTime">
+                        <option value="">Select Time</option>
+                        <option value="morning">Morning (8AM - 12PM)</option>
+                        <option value="afternoon">Afternoon (12PM - 4PM)</option>
+                        <option value="evening">Evening (4PM - 7PM)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Additional Information</label>
+                    <textarea id="message" name="message" placeholder="Any questions, special requirements, or additional information?"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">
+                    <span>Schedule My Heroic Donation</span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="#" title="Facebook">📘</a>
+                <a href="#" title="Twitter">🐦</a>
+                <a href="#" title="Instagram">📷</a>
+                <a href="#" title="LinkedIn">💼</a>
+                <a href="#" title="YouTube">📺</a>
+            </div>
+            <p>&copy; 2024 BloodHeroes Blood Donation Center. All rights reserved.</p>
+            <p>Empowering heroes to save lives, one donation at a time. 🩸❤️</p>
+            <p>Licensed Blood Bank | Health Department Certified | ISO 9001:2015</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+                // Close mobile menu
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animation elements
+        document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Counter animation for statistics
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const increment = target / 100;
+                let current = 0;
+                
+                const updateCounter = () => {
+                    if (current < target) {
+                        current += increment;
+                        counter.textContent = Math.floor(current).toLocaleString();
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target.toLocaleString();
+                    }
+                };
+                
+                // Start animation when stats section is visible
+                const statsObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            updateCounter();
+                            statsObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.5 });
+                
+                statsObserver.observe(counter.closest('.stat-card'));
+            });
+        }
+
+        // Form submission handler
+        function handleDonationForm(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData);
+            
+            // Validate required fields
+            if (!data.fullName || !data.email || !data.phone || !data.age || !data.donationDate) {
+                alert('Please fill in all required fields marked with *');
+                return;
+            }
+            
+            // Validate age
+            if (data.age < 18 || data.age > 65) {
+                alert('Donors must be between 18 and 65 years old. Please contact us if you have questions about age requirements.');
+                return;
+            }
+            
+            // Validate date (must be future date)
+            const selectedDate = new Date(data.donationDate);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            
+            if (selectedDate < today) {
+                alert('Please select a future date for your donation appointment.');
+                return;
+            }
+            
+            // Simulate form submission
+            const submitBtn = event.target.querySelector('.submit-btn');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<span>Scheduling Your Heroic Act...</span>';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                const timeSlot = data.donationTime ? ` during ${data.donationTime}` : '';
+                const bloodTypeInfo = data.bloodType && data.bloodType !== 'unknown' ? ` We've noted your ${data.bloodType} blood type.` : '';
+                
+                alert(`🎉 Thank you, ${data.fullName}! Your blood donation appointment has been scheduled for ${data.donationDate}${timeSlot}. 
+
+We'll contact you at ${data.phone} within 24 hours to confirm all details.${bloodTypeInfo}
+
+You're about to become someone's hero! 🩸❤️
+
+Please remember to:
+• Eat a healthy meal before donating
+• Stay hydrated
+• Bring a valid photo ID
+• Get plenty of rest the night before
+
+Thank you for choosing to save lives!`);
+                
+                // Reset form
+                event.target.reset();
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 2500);
+        }
+
+        // Set minimum date for donation (tomorrow)
+        document.addEventListener('DOMContentLoaded', function() {
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const tomorrowString = tomorrow.toISOString().split('T')[0];
+            document.getElementById('donationDate').setAttribute('min', tomorrowString);
+            
+            // Initialize counter animation
+            animateCounters();
+        });
+
+        // Add floating elements animation
+        function createFloatingElement() {
+            const elements = ['🩸', '❤️', '🏥', '💪', '🤝', '⭐'];
+            const element = document.createElement('div');
+            element.textContent = elements[Math.random() * elements.length | 0];
+            element.style.cssText = `
+                position: fixed;
+                font-size: 2rem;
+                pointer-events: none;
+                z-index: 1;
+                opacity: 0.3;
+                animation: floatUp 6s linear forwards;
+                left: ${Math.random() * 100}vw;
+                bottom: -50px;
+            `;
+            
+            document.body.appendChild(element);
+            
+            setTimeout(() => element.remove(), 6000);
+        }
+
+        // Add CSS for floating animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes floatUp {
+                to {
+                    transform: translateY(-100vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Create floating elements periodically
+        setInterval(createFloatingElement, 3000);
+
+        // Add some interactive hover effects
+        document.querySelectorAll('.reason-card, .step-card, .stat-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = this.style.transform + ' scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = this.style.transform.replace(' scale(1.02)', '');
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98a533b6c17f33a8',t:'MTc1OTc1NDE2Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
